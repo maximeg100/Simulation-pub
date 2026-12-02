@@ -31,7 +31,7 @@ void init_tables(void) {
 
 
 // Construit la chaîne d'état des tables pour la commande GET_TABLES.
-// format: 
+// format: TABLES_LIST|0:2/4|1:0/4|...
  
 void get_tables_status(char *buffer, size_t max_len) {
     int i;
@@ -41,7 +41,7 @@ void get_tables_status(char *buffer, size_t max_len) {
     for (i = 0; i < NB_TABLES; i++) {
         Table *ma_table = &(mon_pub.tables[i]);
         pthread_mutex_lock(&(ma_table->mutex));
-        snprintf(morceau, sizeof(morceau), "%d:%d:%d", ma_table->id, ma_table->nb_clients, ma_table->capacite_max);
+        snprintf(morceau, sizeof(morceau), "|%d:%d/%d", ma_table->id, ma_table->nb_clients, ma_table->capacite_max);
         pthread_mutex_unlock(&(ma_table->mutex));
 
         // On ajoute le morceau au buffer si on ne dépasse pas max_len
