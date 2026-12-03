@@ -36,3 +36,47 @@ Regroupe le cœur applicatif de la simulation du pub, la gestion des threads et 
 * **`client/main_client.c`** : Point d'entrée du client console. Assure la connexion TCP au serveur et fait tourner deux flux concurrents :
   1. Un thread d'écoute réseau en arrière-plan qui reçoit et affiche les messages du serveur (chat, notifications de vote, boissons reçues, alertes).
   2. Un thread principal de lecture clavier permettant à l'utilisateur de saisir son pseudo, choisir une table, discuter ou passer commande sans bloquer l'affichage.
+
+---
+
+## Compilation et utilisation du client (branche client)
+
+Le client utilise directement les constantes de `common/protocol.h`. Les messages du protocole texte sont termines par `\n`.
+
+Depuis la racine du projet, compiler le client avec :
+
+```bash
+make
+```
+
+ou :
+
+```bash
+make client
+```
+
+L'executable produit est `client_app` (ou `client_app.exe` sous Windows/Cygwin). Le nom `client_app` est utilise pour ne pas entrer en conflit avec le dossier source `client/`.
+
+Le port par defaut defini dans `common/protocol.h` est `8080`. Lancement avec les valeurs par defaut :
+
+```bash
+./client_app
+```
+
+Pour choisir une adresse IPv4 et un port :
+
+```bash
+./client_app 127.0.0.1 8080
+```
+
+Le pseudo est demande au lancement puis envoye automatiquement sous la forme `PSEUDO|<nom>`. Le client propose ensuite les commandes definies dans `common/protocol.h` : `GET_TABLES`, `JOIN|<id_table>`, `LEAVE_TABLE`, `VOTE|YES`, `VOTE|NO`, `CHAT|<message>`, `GET_MENU`, `CALL_WAITER`, `READY|<id_boisson>` et `QUIT`. `HELP` affiche a nouveau l'aide locale.
+
+Le thread principal lit les commandes au clavier et les envoie. Un thread secondaire recoit les reponses du serveur. La reception reconstitue les lignes TCP terminees par `\n`, car TCP ne garantit pas qu'un appel a `recv()` corresponde a un message complet.
+
+La cible par defaut `make` compile uniquement le client pour permettre le travail independant sur cette partie. La cible `make pub` est preparee pour le serveur, mais ne pourra etre utilisee que lorsque les fichiers `server/*.c` auront ete implementes par les membres responsables de cette partie.
+
+Pour supprimer les executables :
+
+```bash
+make clean
+```
