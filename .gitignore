@@ -4,4 +4,4 @@ client
 *.o
 
 # Dossier de logs
-logs/*.log
+logs/*.log.vscode/
