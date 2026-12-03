@@ -139,14 +139,13 @@ void leave_table(ClientConnecte *client) {
     int id_table;
     char mon_log[128];
 
-    if (client == NULL){
-        return -1;
+    if (client == NULL) {
+        return;
     }
-    if (id_table < 0){
-        return -1;
-    }
-    if (id_table >= NB_TABLES){
-        return -1;
+
+    id_table = client->id_table;
+    if (id_table < 0 || id_table >= NB_TABLES) {
+        return;
     }
 
     id_table = client->id_table;
