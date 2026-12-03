@@ -5,3 +5,4 @@ client
 
 # Dossier de logs
 logs/*.log.vscode/
+.vscode/
