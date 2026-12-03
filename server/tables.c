@@ -4,6 +4,7 @@
 #include "pub.h"
 #include "protocol.h"
 #include "logger.h"
+#include <sys/socket.h>
 
 // Initialise 10 tables du pub au démarrage du serveur.
   
