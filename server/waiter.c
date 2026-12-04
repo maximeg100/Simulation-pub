@@ -72,10 +72,10 @@ void* thread_serveur(void *arg) {
                 }
             }
         }
-        if (tous_prets == false || cmd.nb_produits == 0) { //si les clients partent,a verifier
+        if (tous_prets == false || cmd.nb_produits == 0) {
             const char *msg = RSP_WAITER "|Tout le monde n'est pas pret!\n";
             for (int i = 0; i < tbl->nb_clients; i++) {
-                if (tbl->clients[i] != NULL) {
+                if (tbl->clients[i] != NULL && tbl->clients[i]->actif) {
                     send(tbl->clients[i]->socket_fd, msg, strlen(msg), 0);
                 }
             }
@@ -119,13 +119,12 @@ void* thread_serveur(void *arg) {
         sleep(2); //simulation de déplacement 
         pthread_mutex_lock(&tbl->mutex);
 
-        for (int i =0; i<tbl->nb_clients;i++){
+        for (int i = 0; i < tbl->nb_clients; i++) {
             const char *msg = RSP_DELIVER "| Votre Commande est servie !\n";
-            if (tbl->clients[i] != NULL){
+            if (tbl->clients[i] != NULL && tbl->clients[i]->actif) {
                 send(tbl->clients[i]->socket_fd, msg, strlen(msg), 0);
                 tbl->clients[i]->nb_consommations++;
             }
-            
         }
         tbl->etat = TABLE_SERVIE;
         tbl->id_serveur_affecte = -1;

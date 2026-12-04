@@ -1,0 +1,36 @@
+[19:29:18] [MAIN] Demarrage du serveur Pub...
+[19:29:18] [TABLES] Initialisation des 10 tables terminee.
+[19:29:18] [MAIN] Serveur en ecoute sur le port 8080
+[19:29:18] [SERVEUR] Le serveur #0 commence son service.
+[19:29:18] [SERVEUR] Le serveur #1 commence son service.
+[19:29:18] [SERVEUR] Le serveur #2 commence son service.
+[19:29:31] [MAIN] Nouvelle connexion #1 depuis 127.0.0.1:58430
+[19:29:36] [CLIENT] Client #1 s'appelle maintenant 'maxime'
+[19:29:42] [MAIN] Nouvelle connexion #2 depuis 127.0.0.1:58435
+[19:29:44] [CLIENT] Client #2 s'appelle maintenant 'nabil'
+[19:29:58] [TABLES] maxime a rejoint la table 0 (vide)
+[19:29:58] [CLIENT] 'maxime' (client #1) a rejoint la table 0
+[19:30:10] [TABLES] nabil accepte a la table 0 apres vote!
+[19:30:10] [CLIENT] 'nabil' (client #2) a rejoint la table 0
+[19:30:19] [CLIENT] 'maxime' (table 0) a choisi la boisson 0 (Biere)
+[19:30:29] [CLIENT] 'nabil' (table 0) a choisi la boisson 1 (Mojito)
+[19:30:35] [CLIENT] Table 0 appelle un serveur (par nabil)
+[19:30:35] [SERVEUR] Le serveur #0 se déplace vers la table 0.
+[19:30:37] [BARMAN] Preparation de 'Biere' (Commande #1, Table 0) - Stock restant : 19
+[19:30:37] [BARMAN] Preparation de 'Mojito' (Commande #1, Table 0) - Stock restant : 14
+[19:30:43] [BARMAN] Commande #1 (Table 0) prete ! Notification du serveur 0.
+[19:31:51] [CLIENT] 'maxime' (table 0) a choisi la boisson 0 (Biere)
+[19:31:57] [CLIENT] 'nabil' (table 0) a choisi la boisson 1 (Mojito)
+[19:32:06] [CLIENT] Table 0 appelle un serveur (par nabil)
+[19:32:06] [SERVEUR] Le serveur #1 se déplace vers la table 0.
+[19:32:08] [BARMAN] Preparation de 'Biere' (Commande #2, Table 0) - Stock restant : 18
+[19:32:08] [BARMAN] Preparation de 'Mojito' (Commande #2, Table 0) - Stock restant : 13
+[19:32:14] [BARMAN] Commande #2 (Table 0) prete ! Notification du serveur 1.
+[19:32:16] [CLIENT] Table 0 appelle un serveur (par maxime)
+[19:32:16] [SERVEUR] Le serveur #2 se déplace vers la table 0.
+[19:32:34] [TABLES] maxime a quitte la table 0
+[19:32:34] [CLIENT] 'maxime' (client #1) a quitte la table 0
+[19:33:03] [CLIENT] Deconnexion de 'maxime' (client #1)
+[19:34:58] [MAIN] Fermeture du serveur Pub.
+[19:34:58] [BARMAN] Le barman quitte son poste.
+[19:34:58] [SERVEUR] Le serveur #0 termine son service.
