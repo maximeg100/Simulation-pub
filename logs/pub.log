@@ -34,3 +34,28 @@
 [19:34:58] [MAIN] Fermeture du serveur Pub.
 [19:34:58] [BARMAN] Le barman quitte son poste.
 [19:34:58] [SERVEUR] Le serveur #0 termine son service.
+[19:37:05] [MAIN] Demarrage du serveur Pub...
+[19:37:05] [TABLES] Initialisation des 10 tables terminee.
+[19:37:05] [MAIN] Serveur en ecoute sur le port 8080
+[19:37:05] [SERVEUR] Le serveur #0 commence son service.
+[19:37:05] [SERVEUR] Le serveur #1 commence son service.
+[19:37:05] [SERVEUR] Le serveur #2 commence son service.
+[19:37:11] [MAIN] Nouvelle connexion #1 depuis 127.0.0.1:51804
+[19:37:13] [CLIENT] Client #1 s'appelle maintenant 'max'
+[19:37:20] [TABLES] max a rejoint la table 0 (vide)
+[19:37:20] [CLIENT] 'max' (client #1) a rejoint la table 0
+[19:37:26] [TABLES] max a quitte la table 0
+[19:37:26] [CLIENT] 'max' (client #1) a quitte la table 0
+[19:37:41] [CLIENT] Deconnexion de 'max' (client #1)
+[19:37:45] [MAIN] Fermeture du serveur Pub.
+[19:37:45] [BARMAN] Le barman quitte son poste.
+[19:39:06] [MAIN] Demarrage du serveur Pub...
+[19:39:06] [TABLES] Initialisation des 10 tables terminee.
+[19:39:06] [MAIN] Serveur en ecoute sur le port 8080
+[19:39:06] [SERVEUR] Le serveur #0 commence son service.
+[19:39:06] [SERVEUR] Le serveur #1 commence son service.
+[19:39:06] [SERVEUR] Le serveur #2 commence son service.
+[19:39:11] [MAIN] Nouvelle connexion #1 depuis 127.0.0.1:57147
+[19:39:13] [CLIENT] Client #1 s'appelle maintenant 'max'
+[19:39:17] [CLIENT] Deconnexion de 'max' (client #1)
+[13:18:27] [MAIN] Fermeture du serveur Pub.
